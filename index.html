@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중고등부 위원 TMI 문답</title>
+<meta name="description" content="올나잇 게임에 쓰일 위원 TMI 문답">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --night1:#10283c; --night2:#1d4a5a; --night3:#2c6a63;
+  --card:#fffaf2; --ink:#2b2a33; --muted:#7b7784;
+  --red:#d9594f; --red-dark:#c24a41; --green:#3f8a6b; --line:#eadfce;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  background:linear-gradient(160deg,var(--night1),var(--night2) 55%,var(--night3));
+  background-attachment:fixed;
+  display:flex; align-items:center; justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.snow{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+.snow i{
+  position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.0;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10px,0); opacity:0}
+  10%{opacity:.5}
+  90%{opacity:.35}
+  100%{transform:translate3d(var(--dx,20px),105vh,0); opacity:0}
+}
+.wrap{position:relative; z-index:1; width:100%; max-width:480px}
+.card{
+  background:var(--card); border-radius:22px; padding:28px 24px 24px;
+  box-shadow:0 18px 50px rgba(5,20,30,.35);
+  animation:rise .7s var(--ease) both;
+}
+@keyframes rise{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
+.screen[hidden]{display:none}
+.screen{animation:fadein .5s var(--ease) both}
+@keyframes fadein{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+.badge{display:inline-block; font-size:12px; letter-spacing:.04em; color:var(--green); background:#e6f2ec; padding:5px 10px; border-radius:999px}
+h1{font-size:24px; line-height:1.35; margin:14px 0 8px; letter-spacing:-.02em}
+p{margin:0 0 14px; line-height:1.65; color:#4a4852; font-size:15px}
+.notice{background:#fff3e0; border:1px solid #f3dcb8; border-radius:14px; padding:13px 15px; font-size:14px; line-height:1.6; color:#6d5733; margin:6px 0 18px}
+label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
+input[type=text]{
+  width:100%; font:inherit; font-size:17px; padding:13px 15px; color:var(--ink);
+  background:#fff; border:1.5px solid var(--line); border-radius:13px; outline:none;
+  transition:border-color .25s, box-shadow .25s;
+}
+input[type=text]:focus{border-color:var(--green); box-shadow:0 0 0 4px rgba(63,138,107,.15)}
+input::placeholder{color:#b9b3a8}
+
+.btn{
+  font:inherit; font-size:16px; font-weight:600; border:0; cursor:pointer; border-radius:13px; padding:14px 18px;
+  transition:transform .2s var(--ease), background-color .25s, opacity .25s, box-shadow .25s;
+}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid rgba(63,138,107,.45); outline-offset:2px}
+.btn-primary{background:var(--red); color:#fff; width:100%; box-shadow:0 6px 16px rgba(217,89,79,.28)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-primary:disabled{opacity:.4; cursor:default; box-shadow:none; transform:none}
+.btn-ghost{background:transparent; color:var(--muted)}
+.btn-ghost:hover{background:#f1e9db; color:#5d5966}
+.row{display:flex; gap:10px; margin-top:16px}
+.row .btn-primary{flex:1.6; width:auto}
+.row .btn-ghost{flex:1}
+.quitrow{margin-top:14px; text-align:center}
+.link{font:inherit; font-size:13px; color:var(--muted); background:none; border:0; cursor:pointer; padding:8px 10px; border-radius:8px; text-decoration:underline; text-underline-offset:3px}
+.link:hover{color:#5d5966}
+
+.progress{height:7px; background:#efe6d6; border-radius:999px; overflow:hidden}
+.progress b{display:block; height:100%; width:0; background:linear-gradient(90deg,#e57b5f,var(--red)); border-radius:999px; transition:width .6s var(--ease)}
+.meta{display:flex; justify-content:space-between; align-items:center; margin:0 0 18px; font-size:13px; color:var(--muted)}
+.chip{background:#eef3f0; color:var(--green); padding:4px 10px; border-radius:999px; font-size:12px}
+.qbox{min-height:150px; transition:opacity .25s var(--ease), transform .25s var(--ease)}
+.qbox.leave{opacity:0; transform:translateX(-14px)}
+.qbox.enter{opacity:0; transform:translateY(12px)}
+.qnum{font-size:13px; color:var(--red); font-weight:600; margin-bottom:8px}
+.qtext{font-size:22px; line-height:1.5; font-weight:700; letter-spacing:-.02em; margin:0 0 20px; word-break:keep-all}
+
+.confirm{margin-top:14px; background:#f6efe2; border-radius:14px; padding:14px; font-size:14px; line-height:1.55; color:#5a5342; animation:fadein .3s var(--ease) both}
+.confirm[hidden]{display:none}
+.confirm .row{margin-top:10px}
+.confirm .btn{padding:11px 14px; font-size:15px}
+.btn-line{background:#fff; border:1.5px solid var(--line); color:#5d5966}
+
+.done{text-align:center; padding:10px 0 4px}
+.done .big{font-size:44px; margin-bottom:6px; animation:pop .7s var(--ease) both}
+@keyframes pop{from{opacity:0; transform:scale(.6)} to{opacity:1; transform:none}}
+.done h1{margin-top:8px}
+.err{color:#b4372e; font-size:14px; margin:8px 0 0}
+.preview{position:fixed; left:0; right:0; bottom:0; text-align:center; font-size:12px; color:#fff; background:rgba(0,0,0,.35); padding:5px; z-index:2}
+.spin{display:inline-block; width:15px; height:15px; border:2px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main class="wrap">
+  <div class="card">
+
+    <!-- 시작 -->
+    <section class="screen" id="s-intro">
+      <span class="badge">중고등부 위원 TMI</span>
+      <h1>우리 TMI, 잠깐만 들려줄래요?</h1>
+      <p>총 20문항이에요. 편하게 짧게 적어주면 돼요.</p>
+      <div class="notice">
+        적어주는 답변은 <b>크리스마스 올나잇 게임</b>에 사용될 수 있어요.<br>
+        답하기 곤란한 질문은 언제든 <b>건너뛰기</b> 해도 괜찮아요.
+      </div>
+      <label for="name">이름</label>
+      <input type="text" id="name" maxlength="20" autocomplete="off" placeholder="이름을 알려주세요" enterkeyhint="go">
+      <div class="row" style="margin-top:18px">
+        <button class="btn btn-primary" id="start" disabled>시작하기</button>
+      </div>
+    </section>
+
+    <!-- 질문 -->
+    <section class="screen" id="s-q" hidden>
+      <div class="meta"><span id="count">0 / 20</span><span class="chip" id="cat"></span></div>
+      <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+      <div class="qbox" id="qbox" style="margin-top:22px">
+        <div class="qnum" id="qnum"></div>
+        <h2 class="qtext" id="qtext"></h2>
+        <input type="text" id="ans" maxlength="120" autocomplete="off" placeholder="짧게 적어주세요" enterkeyhint="next">
+      </div>
+      <div class="row">
+        <button class="btn btn-ghost" id="skip">건너뛰기</button>
+        <button class="btn btn-primary" id="next" disabled>다음</button>
+      </div>
+      <div class="quitrow"><button class="link" id="quit">여기서 그만두기</button></div>
+      <div class="confirm" id="confirm" hidden>
+        지금까지 답한 것만 제출하고 마칠게요. 괜찮을까요?
+        <div class="row">
+          <button class="btn btn-line" id="cancelQuit">계속할래요</button>
+          <button class="btn btn-primary" id="doQuit">제출하고 그만두기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마무리 -->
+    <section class="screen" id="s-done" hidden>
+      <div class="done">
+        <div class="big" id="doneIcon">🎄</div>
+        <h1 id="doneTitle">고마워요!</h1>
+        <p id="doneText"></p>
+        <p class="err" id="doneErr" hidden></p>
+        <button class="btn btn-primary" id="retry" hidden style="margin-top:8px">다시 제출하기</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+<div class="preview" id="preview" hidden>미리보기 모드: 답변이 저장되지 않아요</div>
+
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CFG = window.TMI_CONFIG || {};
+  var API = (CFG.API_URL || "").trim();
+  var TARGET = CFG.TARGET || 20;
+  var QUESTIONS = window.TMI_QUESTIONS || [];
+  var $ = function(id){ return document.getElementById(id); };
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 눈 내리는 배경(아주 천천히)
+  (function snow(){
+    if(reduce) return;
+    var box = $("snow"), n = 22;
+    for(var i=0;i<n;i++){
+      var s = document.createElement("i"), size = 3 + Math.random()*4;
+      s.style.left = (Math.random()*100)+"vw";
+      s.style.width = s.style.height = size+"px";
+      s.style.animationDuration = (16 + Math.random()*16)+"s";
+      s.style.animationDelay = (-Math.random()*30)+"s";
+      s.style.setProperty("--dx", (Math.random()*60-30)+"px");
+      box.appendChild(s);
+    }
+  })();
+
+  if(!API) $("preview").hidden = false;
+
+  var state = { name:"", queue:[], ptr:0, answers:[], sent:0, sid:"", finished:false, busy:false };
+  state.sid = Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+
+  // 시작 전에 질문별 응답 수를 미리 받아둔다(응답이 적은 질문이 먼저 나오도록)
+  var countsPromise = (function(){
+    if(!API) return Promise.resolve({});
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctl) ctl.abort(); }, 5000);
+    return fetch(API + (API.indexOf("?")>-1 ? "&" : "?") + "action=counts", ctl ? {signal:ctl.signal} : {})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ clearTimeout(t); return (j && j.counts) || {}; })
+      .catch(function(){ clearTimeout(t); return {}; });
+  })();
+
+  function buildQueue(counts){
+    var arr = QUESTIONS.map(function(q){
+      return { q:q, s:(counts[q.id]||0) + Math.random()*1.6 };
+    });
+    arr.sort(function(a,b){ return a.s-b.s; });
+    return arr.map(function(x){ return x.q; });
+  }
+
+  function show(id){
+    ["s-intro","s-q","s-done"].forEach(function(s){ $(s).hidden = (s !== id); });
+  }
+
+  // ---- 시작 화면
+  var nameEl = $("name"), startBtn = $("start");
+  nameEl.addEventListener("input", function(){ startBtn.disabled = !nameEl.value.trim(); });
+  nameEl.addEventListener("keydown", function(e){ if(e.key==="Enter" && !startBtn.disabled){ e.preventDefault(); start(); }});
+  startBtn.addEventListener("click", start);
+
+  function start(){
+    state.name = nameEl.value.trim().slice(0,20);
+    if(!state.name) return;
+    startBtn.disabled = true;
+    countsPromise.then(function(counts){
+      state.queue = buildQueue(counts);
+      state.ptr = 0;
+      show("s-q");
+      renderQuestion(false);
+    });
+  }
+
+  // ---- 질문 화면
+  var box = $("qbox"), ansEl = $("ans"), nextBtn = $("next");
+  function updateMeta(){
+    var n = state.answers.length;
+    $("count").textContent = n + " / " + TARGET;
+    $("bar").style.width = (n / TARGET * 100) + "%";
+    $("qnum").textContent = (n + 1) + "번째 질문";
+  }
+  function fill(){
+    var q = state.queue[state.ptr];
+    $("qtext").textContent = q.q;
+    $("cat").textContent = q.cat;
+    ansEl.value = "";
+    nextBtn.disabled = true;
+    var last = state.answers.length === TARGET - 1;
+    nextBtn.textContent = last ? "제출하기" : "다음";
+    updateMeta();
+  }
+  async function renderQuestion(animate){
+    if(animate){
+      box.classList.add("leave");
+      await sleep(reduce ? 0 : 230);
+      fill();
+      box.classList.remove("leave");
+      box.classList.add("enter");
+      void box.offsetWidth;
+      box.classList.remove("enter");
+      await sleep(reduce ? 0 : 260);
+    } else {
+      fill();
+    }
+    if(!matchMedia("(pointer:coarse)").matches || animate) ansEl.focus({preventScroll:true});
+  }
+
+  ansEl.addEventListener("input", function(){ nextBtn.disabled = !ansEl.value.trim(); });
+  ansEl.addEventListener("keydown", function(e){
+    if(e.key==="Enter" && !e.isComposing && !nextBtn.disabled){ e.preventDefault(); onNext(); }
+  });
+  nextBtn.addEventListener("click", onNext);
+  $("skip").addEventListener("click", onSkip);
+
+  async function onNext(){
+    if(state.busy || nextBtn.disabled) return;
+    state.busy = true;
+    var q = state.queue[state.ptr];
+    state.answers.push({ id:q.id, cat:q.cat, q:q.q, a:ansEl.value.trim().slice(0,120) });
+    updateMeta();
+    state.ptr++;
+    if(state.answers.length >= TARGET || state.ptr >= state.queue.length){
+      await finish("complete");
+    } else {
+      await renderQuestion(true);
+    }
+    state.busy = false;
+  }
+  async function onSkip(){
+    if(state.busy) return;
+    state.busy = true;
+    state.ptr++; // 건너뛴 질문은 답한 개수에 포함되지 않음
+    if(state.ptr >= state.queue.length){
+      await finish("complete");
+    } else {
+      await renderQuestion(true);
+    }
+    state.busy = false;
+  }
+
+  // ---- 그만두기
+  var confirmEl = $("confirm");
+  $("quit").addEventListener("click", function(){ confirmEl.hidden = false; });
+  $("cancelQuit").addEventListener("click", function(){ confirmEl.hidden = true; });
+  $("doQuit").addEventListener("click", function(){
+    if(state.busy) return;
+    state.busy = true;
+    confirmEl.hidden = true;
+    finish("quit").then(function(){ state.busy = false; });
+  });
+
+  // ---- 제출
+  function payload(){
+    return JSON.stringify({ sid:state.sid, name:state.name, answers:state.answers.slice(state.sent) });
+  }
+  async function submit(){
+    var count = state.answers.length - state.sent;
+    if(count <= 0) return true;
+    if(!API){ console.log("[미리보기] 제출될 답변", JSON.parse(payload())); state.sent = state.answers.length; return true; }
+    var body = payload();
+    var res = await fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:body });
+    var j = await res.json();
+    if(!j || !j.ok) throw new Error((j && j.error) || "save failed");
+    state.sent += count;
+    return true;
+  }
+  async function finish(mode){
+    state.finished = true; state.mode = mode;
+    renderDone("saving");
+    $("doneIcon").textContent = "🎄";
+    show("s-done");
+    try { await submit(); renderDone("ok"); }
+    catch(e){ console.error(e); renderDone("fail"); }
+  }
+  function renderDone(st){
+    var n = state.answers.length, title = $("doneTitle"), text = $("doneText"), err = $("doneErr"), retry = $("retry");
+    err.hidden = true; retry.hidden = true;
+    if(st === "saving"){
+      title.textContent = "저장하는 중이에요";
+      text.innerHTML = '<span style="color:var(--muted)">잠깐만 기다려주세요…</span>';
+      return;
+    }
+    if(st === "fail"){
+      title.textContent = "저장이 잘 안 됐어요";
+      text.textContent = "인터넷 연결을 확인하고 다시 눌러주세요. 답변은 지워지지 않았어요.";
+      retry.hidden = false; retry.textContent = "다시 제출하기";
+      return;
+    }
+    if(n === 0){
+      title.textContent = "다음에 또 만나요";
+      text.textContent = "제출된 답변은 없어요.";
+    } else if(state.mode === "quit"){
+      title.textContent = "여기까지 제출했어요";
+      text.textContent = "답해준 " + n + "개를 잘 받았어요. 고마워요!";
+    } else {
+      title.textContent = "모두 끝났어요, 고마워요!";
+      text.textContent = "답해준 " + n + "개를 잘 받았어요. 올나잇에서 만나요!";
+    }
+  }
+  $("retry").addEventListener("click", async function(){
+    var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>제출 중';
+    try { await submit(); renderDone("ok"); } catch(e){ renderDone("fail"); }
+    btn.disabled = false;
+  });
+
+  // 창을 닫을 때 아직 못 보낸 답변이 있으면 전송 시도
+  window.addEventListener("pagehide", function(){
+    if(!API || !navigator.sendBeacon) return;
+    if(state.answers.length - state.sent <= 0) return;
+    var ok = navigator.sendBeacon(API, new Blob([payload()], {type:"text/plain;charset=utf-8"}));
+    if(ok) state.sent = state.answers.length;
+  });
+})();
+</script>
+</body>
+</html>
